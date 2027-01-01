@@ -4,65 +4,107 @@
 <meta charset="UTF-8">
 <title>AGE Clock</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Track age, life totals, birthdays, and custom milestones in one live dashboard.">
+<meta name="description" content="Track age, life totals, birthdays, custom milestones, and historical events from your birthday in one live dashboard.">
 
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#090a0c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
+/* ==========================================================================
+   AGE Clock — Precision Horology Design System
+   Three crafted themes: Obsidian (dark), Swiss Ceramic (light), Phosphor (neon)
+   ========================================================================== */
+
 :root {
   color-scheme: dark;
-  --bg: #09090b;
-  --surface: #141414;
-  --surface-2: #1a1816;
-  --text: #f4f4f5;
-  --muted: #a1a1aa;
-  --soft: #71717a;
-  --line: #2a2a2e;
-  --accent: #ef4444;
-  --accent-2: #06b6d4;
-  --accent-3: #f59e0b;
-  --good: #22c55e;
-  --danger: #fb7185;
-  --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-  --radius: 8px;
+  --bg: #090a0c;
+  --bg-glow-a: rgba(232, 93, 63, 0.11);
+  --bg-glow-b: rgba(56, 168, 184, 0.09);
+  --surface: #121417;
+  --surface-2: #181b20;
+  --surface-3: #0c0e11;
+  --surface-glass: rgba(18, 20, 23, 0.84);
+  --text: #f5f3ee;
+  --muted: #9aa1ad;
+  --soft: #68707d;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.15);
+  --specular: rgba(255, 255, 255, 0.07);
+  --accent: #e85d3f;
+  --accent-2: #38a8b8;
+  --accent-3: #d8a657;
+  --good: #34c77b;
+  --danger: #e85b6c;
+  --shadow: 0 24px 64px -22px rgba(0, 0, 0, 0.72), 0 6px 20px -8px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 10px 26px -12px rgba(0, 0, 0, 0.65), 0 1px 0 inset rgba(255, 255, 255, 0.05);
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239aa1ad' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  --font-sans: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  --radius-xl: 22px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 9px;
 }
 
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #f8fafc;
+  --bg: #f1f0eb;
+  --bg-glow-a: rgba(201, 64, 37, 0.08);
+  --bg-glow-b: rgba(23, 107, 124, 0.08);
   --surface: #ffffff;
-  --surface-2: #f1f5f9;
-  --text: #111827;
-  --muted: #475569;
-  --soft: #64748b;
-  --line: #dbe3ee;
-  --accent: #dc2626;
-  --accent-2: #0284c7;
-  --accent-3: #b45309;
-  --good: #16a34a;
-  --danger: #e11d48;
-  --shadow: 0 22px 50px rgba(15, 23, 42, 0.12);
+  --surface-2: #f7f6f2;
+  --surface-3: #e8e6de;
+  --surface-glass: rgba(255, 255, 255, 0.88);
+  --text: #14161a;
+  --muted: #525866;
+  --soft: #7b8291;
+  --line: rgba(20, 22, 26, 0.09);
+  --line-strong: rgba(20, 22, 26, 0.16);
+  --specular: rgba(255, 255, 255, 0.9);
+  --accent: #c94025;
+  --accent-2: #176b7c;
+  --accent-3: #9c6e1f;
+  --good: #158049;
+  --danger: #c62f45;
+  --shadow: 0 22px 52px -24px rgba(20, 22, 26, 0.16), 0 4px 12px -4px rgba(20, 22, 26, 0.06);
+  --shadow-sm: 0 8px 20px -10px rgba(20, 22, 26, 0.12), 0 1px 0 inset rgba(255, 255, 255, 0.95);
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23525866' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
 }
 
 [data-theme="neon"] {
-  --bg: #050509;
-  --surface: #101116;
-  --surface-2: #16131f;
-  --text: #e5f9ff;
-  --muted: #9ad7df;
-  --soft: #6aa5ac;
-  --line: #26343b;
-  --accent: #22d3ee;
-  --accent-2: #fb7185;
+  color-scheme: dark;
+  --bg: #05080a;
+  --bg-glow-a: rgba(46, 230, 214, 0.11);
+  --bg-glow-b: rgba(245, 158, 11, 0.08);
+  --surface: #0b1013;
+  --surface-2: #11191f;
+  --surface-3: #060a0d;
+  --surface-glass: rgba(11, 16, 19, 0.88);
+  --text: #e8fbf9;
+  --muted: #84b4b7;
+  --soft: #517b80;
+  --line: rgba(46, 230, 214, 0.13);
+  --line-strong: rgba(46, 230, 214, 0.28);
+  --specular: rgba(46, 230, 214, 0.09);
+  --accent: #2ee6d6;
+  --accent-2: #f59e0b;
   --accent-3: #a3e635;
   --good: #34d399;
-  --danger: #f43f5e;
+  --danger: #fb7185;
+  --shadow: 0 26px 70px -22px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(46, 230, 214, 0.04);
+  --shadow-sm: 0 10px 26px -12px rgba(0, 0, 0, 0.78), 0 1px 0 inset rgba(46, 230, 214, 0.08);
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2384b4b7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -74,76 +116,35 @@ body {
 
 body {
   background:
-    linear-gradient(135deg, rgba(239, 68, 68, 0.08), transparent 32%),
-    linear-gradient(315deg, rgba(6, 182, 212, 0.08), transparent 36%),
+    radial-gradient(960px 620px at 8% -6%, var(--bg-glow-a), transparent 62%),
+    radial-gradient(880px 580px at 94% 106%, var(--bg-glow-b), transparent 60%),
     var(--bg);
+  background-attachment: fixed;
   color: var(--text);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  padding: 20px;
+  font-family: var(--font-sans);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  padding: clamp(14px, 2.8vw, 32px) clamp(14px, 2.8vw, 28px) 64px;
 }
 
 button,
 input,
 select {
   font: inherit;
+  color: inherit;
 }
 
-button,
-select,
-input {
-  border-radius: var(--radius);
+a {
+  color: inherit;
 }
 
 button:focus-visible,
 select:focus-visible,
-input:focus-visible {
+input:focus-visible,
+a:focus-visible {
   outline: 2px solid var(--accent-2);
   outline-offset: 2px;
-}
-
-.app {
-  width: min(1180px, 100%);
-  margin: 0 auto;
-}
-
-.topbar {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 18px;
-  align-items: stretch;
-  margin-bottom: 18px;
-}
-
-.profile-strip,
-.quick-panel,
-.panel,
-.metric,
-.milestone-card {
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow);
-}
-
-.profile-strip {
-  min-width: 0;
-  display: flex;
-  justify-content: space-between;
-  gap: 18px;
-  align-items: center;
-  padding: 18px;
-  border-radius: var(--radius);
-}
-
-.brand {
-  min-width: 0;
-}
-
-.eyebrow {
-  margin: 0 0 5px;
-  color: var(--accent-3);
-  font-size: 12px;
-  font-weight: 800;
-  text-transform: uppercase;
 }
 
 h1,
@@ -153,57 +154,208 @@ p {
   margin-top: 0;
 }
 
+/* ==========================================================================
+   App Container & Shared Surfaces
+   ========================================================================== */
+
+.app {
+  width: min(1220px, 100%);
+  margin: 0 auto;
+  position: relative;
+}
+
+.profile-strip,
+.quick-panel,
+.panel,
+.metric,
+.milestone-card,
+.event-card {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 98%, var(--text) 2%), var(--surface));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow), inset 0 1px 0 var(--specular);
+}
+
+/* ==========================================================================
+   Header / Topbar
+   ========================================================================== */
+
+.topbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, auto);
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+
+.profile-strip {
+  min-width: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: center;
+  padding: 20px 24px;
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(14px);
+}
+
+.brand-cluster {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand-mark {
+  flex: 0 0 auto;
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--accent) 26%, var(--surface-2)), var(--surface-3));
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--specular);
+  color: var(--accent);
+}
+
+.brand-mark svg {
+  width: 24px;
+  height: 24px;
+}
+
+.brand {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--accent-3);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
 h1 {
-  margin-bottom: 7px;
-  font-size: 30px;
-  line-height: 1.05;
+  margin-bottom: 6px;
+  font-size: clamp(22px, 2.7vw, 30px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
   overflow-wrap: anywhere;
 }
 
 .profile-meta {
   display: flex;
-  gap: 10px;
+  gap: 8px 14px;
   flex-wrap: wrap;
+  align-items: center;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12.5px;
+  font-weight: 500;
 }
 
+.profile-meta time {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+#ageModeLabel {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-3);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Quick Telemetry Panel — 2 focused facts */
 .quick-panel {
   display: grid;
-  grid-template-columns: repeat(3, minmax(104px, 1fr));
-  gap: 1px;
-  border-radius: var(--radius);
+  grid-template-columns: repeat(2, minmax(146px, 1fr));
+  border-radius: var(--radius-xl);
   overflow: hidden;
+  padding: 0;
 }
 
 .quick-item {
   min-width: 0;
-  background: var(--surface);
-  padding: 14px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  background: transparent;
+  transition: background 0.2s ease;
+}
+
+.quick-item + .quick-item {
+  border-left: 1px solid var(--line);
+}
+
+.quick-item:hover {
+  background: color-mix(in srgb, var(--surface-2) 65%, transparent);
 }
 
 .quick-label {
   display: block;
   color: var(--soft);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
 }
 
 .quick-value {
   display: block;
-  margin-top: 5px;
-  font-size: 15px;
-  font-weight: 800;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
   overflow-wrap: anywhere;
 }
 
+#nextBirthdayQuick {
+  color: var(--accent-3);
+}
+
+#nextMilestoneQuick {
+  color: var(--accent-2);
+}
+
+/* ==========================================================================
+   Navigation — 4-Tab Segmented Control Dock
+   ========================================================================== */
+
 .nav {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px;
+  margin-bottom: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-3);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.2);
 }
+
+[data-theme="light"] .nav {
+  box-shadow: inset 0 1px 4px rgba(20, 22, 26, 0.06);
+}
+
+/* ==========================================================================
+   Buttons & Links
+   ========================================================================== */
 
 .nav-button,
 .ghost-button,
@@ -216,64 +368,124 @@ h1 {
   gap: 8px;
   min-height: 42px;
   border: 1px solid var(--line);
+  border-radius: var(--radius-md);
   color: var(--text);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
   cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .nav-button {
-  background: var(--surface);
-  font-weight: 800;
+  min-height: 44px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  border-radius: 11px;
+  white-space: nowrap;
+}
+
+.nav-button:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+  border-color: transparent;
 }
 
 .nav-button[aria-current="page"] {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 24%, var(--surface)), color-mix(in srgb, var(--accent-2) 20%, var(--surface)));
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 96%, var(--text) 4%), var(--surface));
+  color: var(--text);
+  font-weight: 700;
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-button[aria-current="page"] .icon {
+  color: var(--accent);
 }
 
 .ghost-button {
-  background: transparent;
-  padding: 0 14px;
+  background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+  padding: 0 15px;
+  color: var(--muted);
+}
+
+.ghost-button:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+  background: var(--surface-2);
 }
 
 .primary-button {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  border-color: transparent;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, #ffffff 8%), var(--accent));
+  border-color: color-mix(in srgb, var(--accent) 70%, #000000 30%);
   color: #ffffff;
-  padding: 0 16px;
-  font-weight: 900;
+  padding: 0 20px;
+  font-weight: 700;
+  box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--accent) 75%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+[data-theme="neon"] .primary-button {
+  color: #041214;
+}
+
+.primary-button:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  border-color: transparent;
 }
 
 .danger-button {
-  background: color-mix(in srgb, var(--danger) 13%, var(--surface));
+  background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+  border-color: color-mix(in srgb, var(--danger) 24%, transparent);
   color: var(--danger);
   padding: 0 14px;
 }
 
-.icon-button {
-  flex: 0 0 auto;
-  width: 42px;
-  padding: 0;
-  background: var(--surface-2);
+.danger-button:hover {
+  background: color-mix(in srgb, var(--danger) 18%, var(--surface));
+  border-color: color-mix(in srgb, var(--danger) 42%, transparent);
 }
 
-button:hover {
-  border-color: var(--accent-2);
+.icon-button {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 13px;
+  background: var(--surface-2);
+  color: var(--muted);
+  border-color: var(--line-strong);
+  box-shadow: inset 0 1px 0 var(--specular);
+}
+
+.icon-button:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface-2));
+  transform: translateY(-1px);
 }
 
 button:active {
-  transform: scale(0.98);
+  transform: scale(0.975);
 }
 
 .icon {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
+  flex-shrink: 0;
 }
+
+/* ==========================================================================
+   Views & Entrance Transition
+   ========================================================================== */
 
 .view {
   display: none;
@@ -281,17 +493,27 @@ button:active {
 
 .view.is-active {
   display: block;
+  animation: viewEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.8fr);
-  gap: 18px;
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
+
+/* ==========================================================================
+   Panels
+   ========================================================================== */
 
 .panel {
-  border-radius: var(--radius);
-  padding: 18px;
+  border-radius: var(--radius-xl);
+  padding: 24px;
 }
 
 .panel-header {
@@ -299,12 +521,14 @@ button:active {
   justify-content: space-between;
   align-items: flex-start;
   gap: 14px;
-  margin-bottom: 16px;
+  margin-bottom: 22px;
 }
 
 .panel-header h2 {
-  margin-bottom: 4px;
+  margin-bottom: 5px;
   font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
 
 .panel-header p {
@@ -313,175 +537,214 @@ button:active {
   font-size: 13px;
 }
 
+/* ==========================================================================
+   Clock View — Monumental Full-Width Chronograph Display
+   ========================================================================== */
+
+.clock-hero-panel {
+  padding: 26px 26px 28px;
+}
+
 .time-grid {
   display: grid;
-  grid-template-columns: repeat(7, minmax(76px, 1fr));
-  gap: 0;
-  overflow: hidden;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-3);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface-2);
+  box-shadow: inset 0 3px 12px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="light"] .time-grid {
+  box-shadow: inset 0 2px 8px rgba(20, 22, 26, 0.08);
 }
 
 .time-tile {
   min-width: 0;
-  min-height: 104px;
+  min-height: clamp(148px, 17vw, 206px);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 8px;
-  padding: 12px 8px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 94%, var(--text) 6%) 0%, var(--surface) 100%);
+  box-shadow: inset 0 1px 0 var(--specular), 0 8px 18px -10px rgba(0, 0, 0, 0.45);
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-.time-tile + .time-tile {
-  border-left: 1px solid var(--line);
+[data-theme="light"] .time-tile {
+  background: linear-gradient(180deg, #ffffff 0%, #f8f7f3 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 8px 18px -12px rgba(20, 22, 26, 0.16);
+}
+
+.time-tile::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 24%;
+  right: 24%;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--line-strong);
+  transition: background 0.2s ease, left 0.2s ease, right 0.2s ease;
+}
+
+.time-tile:nth-child(1)::after,
+.time-tile:nth-child(2)::after,
+.time-tile:nth-child(3)::after {
+  background: color-mix(in srgb, var(--accent-3) 60%, transparent);
+}
+
+.time-tile:nth-child(6)::after {
+  background: color-mix(in srgb, var(--accent-2) 72%, transparent);
+}
+
+.time-tile:nth-child(7) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 13%, var(--surface-2)) 0%, var(--surface) 100%);
+}
+
+.time-tile:nth-child(7)::after {
+  background: var(--accent);
+  left: 18%;
+  right: 18%;
+}
+
+.time-tile:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
 }
 
 .time-number {
   display: block;
-  font-family: "Courier New", ui-monospace, monospace;
-  font-size: 28px;
-  font-weight: 900;
+  font-family: var(--font-mono);
+  font-size: clamp(28px, 4.1vw, 54px);
+  font-weight: 700;
   line-height: 1;
+  letter-spacing: -0.045em;
   text-align: center;
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--text);
+}
+
+.time-tile:nth-child(7) .time-number {
+  color: var(--accent);
+  font-size: clamp(24px, 3.2vw, 42px);
 }
 
 .time-label {
-  color: var(--muted);
+  color: var(--soft);
   font-size: 11px;
-  font-weight: 800;
-  text-align: center;
-  text-transform: uppercase;
-}
-
-.insight-stack {
-  display: grid;
-  gap: 18px;
-}
-
-.dial-wrap {
-  display: grid;
-  place-items: center;
-  gap: 12px;
-}
-
-.dial {
-  --value: 0%;
-  width: 172px;
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: conic-gradient(var(--accent) var(--value), var(--line) 0);
-  position: relative;
-}
-
-.dial::after {
-  content: "";
-  position: absolute;
-  inset: 12px;
-  border-radius: 50%;
-  background: var(--surface);
-}
-
-.dial strong,
-.dial span {
-  position: relative;
-  z-index: 1;
-}
-
-.dial strong {
-  font-size: 30px;
-  font-variant-numeric: tabular-nums;
-}
-
-.dial span {
-  display: block;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-.progress-list {
-  display: grid;
-  gap: 12px;
-}
-
-.progress-row {
-  display: grid;
-  gap: 7px;
-}
-
-.progress-row span {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  color: var(--muted);
-  font-size: 12px;
   font-weight: 700;
+  letter-spacing: 0.15em;
+  text-align: center;
+  text-transform: uppercase;
 }
 
-.bar {
-  height: 9px;
-  border-radius: 999px;
-  background: var(--line);
-  overflow: hidden;
+.time-tile:nth-child(1) .time-label,
+.time-tile:nth-child(2) .time-label,
+.time-tile:nth-child(3) .time-label {
+  color: var(--muted);
 }
 
-.bar-fill {
-  width: 0%;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
-  transition: width 0.25s ease;
-}
+/* ==========================================================================
+   Total Life Statistics Grid
+   ========================================================================== */
 
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
   margin-top: 18px;
+  counter-reset: stat;
 }
 
 .metric {
+  counter-increment: stat;
   min-width: 0;
-  min-height: 92px;
+  min-height: 112px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 14px;
-  border-radius: var(--radius);
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  position: relative;
+  transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.metric::after {
+  content: "0" counter(stat);
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--soft);
+  opacity: 0.55;
+  letter-spacing: 0.06em;
+}
+
+.metric:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
 }
 
 .metric span {
   color: var(--muted);
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  padding-right: 26px;
 }
 
 .metric strong {
-  font-family: "Courier New", ui-monospace, monospace;
-  font-size: 23px;
+  font-family: var(--font-mono);
+  font-size: clamp(19px, 2vw, 25px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums lining-nums;
   overflow-wrap: anywhere;
 }
 
+.metric:nth-child(7) strong {
+  color: var(--accent);
+}
+
+.metric:nth-child(8) strong {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--accent-3);
+}
+
+/* ==========================================================================
+   Milestones View & Vertical Timeline
+   ========================================================================== */
+
 .milestone-layout {
   display: grid;
-  grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+  grid-template-columns: minmax(280px, 370px) minmax(0, 1fr);
   gap: 18px;
+  align-items: start;
+}
+
+.milestone-composer {
+  position: sticky;
+  top: 20px;
 }
 
 .form-grid {
   display: grid;
-  gap: 12px;
+  gap: 14px;
 }
 
 .field {
@@ -492,42 +755,118 @@ button:active {
 .field label,
 .check-field span {
   color: var(--muted);
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .field input,
 .field select {
   width: 100%;
-  min-height: 42px;
-  border: 1px solid var(--line);
-  background: var(--surface-2);
+  min-height: 46px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-3);
   color: var(--text);
-  padding: 0 12px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
 
+.field input::placeholder {
+  color: var(--soft);
+}
+
+.field input:hover,
+.field select:hover {
+  border-color: color-mix(in srgb, var(--text) 28%, transparent);
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-2) 18%, transparent);
+  outline: none;
+}
+
+.field select {
+  appearance: none;
+  background-image: var(--select-chevron);
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+  padding-right: 38px;
+  cursor: pointer;
+}
+
+/* Custom iOS/Swiss toggle switch on existing checkboxes */
 .check-field {
-  min-height: 46px;
+  min-height: 54px;
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
   align-items: center;
-  border: 1px solid var(--line);
-  background: var(--surface-2);
-  border-radius: var(--radius);
-  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-3);
+  border-radius: var(--radius-md);
+  padding: 0 14px 0 16px;
+  cursor: pointer;
+  transition: border-color 0.18s ease;
 }
 
-.check-field input {
+.check-field:hover {
+  border-color: color-mix(in srgb, var(--text) 26%, transparent);
+}
+
+.check-field input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 24px;
+  margin: 0;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.check-field input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
   width: 18px;
   height: 18px;
+  border-radius: 50%;
+  background: var(--muted);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+}
+
+.check-field input[type="checkbox"]:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.check-field input[type="checkbox"]:checked::after {
+  transform: translateX(20px);
+  background: #ffffff;
+}
+
+[data-theme="neon"] .check-field input[type="checkbox"]:checked::after {
+  background: #041214;
 }
 
 .form-actions {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
+  margin-top: 4px;
 }
 
 .form-actions button {
@@ -538,12 +877,15 @@ button:active {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: 14px;
+  margin-bottom: 16px;
 }
 
 .milestone-topline h2 {
   margin-bottom: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
 
 .milestone-tools {
@@ -552,60 +894,138 @@ button:active {
   gap: 8px;
 }
 
+.milestone-tools button {
+  min-height: 36px;
+  font-size: 12.5px;
+  padding: 0 13px;
+}
+
 .milestone-summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
 .summary-pill {
   min-width: 0;
-  padding: 10px;
+  padding: 14px 16px;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  background: var(--surface-3);
 }
 
 .summary-pill span {
   display: block;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 800;
+  color: var(--soft);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .summary-pill strong {
   display: block;
-  margin-top: 4px;
-  font-size: 17px;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 
+.summary-pill:nth-child(1) strong {
+  color: var(--accent-2);
+}
+
+.summary-pill:nth-child(2) strong {
+  color: var(--good);
+}
+
+.summary-pill:nth-child(3) strong {
+  color: var(--accent-3);
+}
+
+/* Connected Vertical Timeline Rail */
 .milestone-list {
   display: grid;
-  gap: 10px;
+  gap: 12px;
+  position: relative;
+  padding-left: 24px;
+}
+
+.milestone-list::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  left: 6px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--line-strong), var(--line) 85%, transparent);
+}
+
+.milestone-list:has(.empty-state) {
+  padding-left: 0;
+}
+
+.milestone-list:has(.empty-state)::before {
+  display: none;
 }
 
 .milestone-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 16px;
+  gap: 18px;
   align-items: center;
-  padding: 14px;
-  border-radius: var(--radius);
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  position: relative;
+  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--specular);
+  transition: transform 0.18s ease, border-color 0.2s ease;
+}
+
+.milestone-card:hover {
+  transform: translateX(2px);
+  border-color: var(--line-strong);
+}
+
+.milestone-card::before {
+  content: "";
+  position: absolute;
+  left: -23px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--accent-2);
+  box-shadow: 0 0 0 4px var(--surface);
+}
+
+.milestone-card:has(.status.done)::before {
+  background: var(--good);
+  border-color: var(--good);
+}
+
+.milestone-card:has(.status.upcoming)::before {
+  background: var(--surface);
+  border-color: var(--accent-2);
 }
 
 .milestone-name {
-  margin-bottom: 7px;
+  margin-bottom: 6px;
   font-size: 16px;
-  font-weight: 900;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 
 .milestone-meta {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 12.5px;
+  line-height: 1.45;
 }
 
 .milestone-side {
@@ -615,67 +1035,567 @@ button:active {
   text-align: right;
 }
 
+.milestone-side > strong {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
 .status {
   display: inline-flex;
   align-items: center;
-  min-height: 28px;
+  min-height: 26px;
   border-radius: 999px;
   padding: 0 10px;
-  font-size: 12px;
-  font-weight: 900;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 .status.done {
   color: var(--good);
-  background: color-mix(in srgb, var(--good) 14%, transparent);
+  background: color-mix(in srgb, var(--good) 12%, transparent);
 }
 
 .status.upcoming {
   color: var(--accent-2);
-  background: color-mix(in srgb, var(--accent-2) 14%, transparent);
+  background: color-mix(in srgb, var(--accent-2) 12%, transparent);
 }
 
 .row-actions {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   justify-content: flex-end;
 }
 
 .row-actions button {
-  min-height: 34px;
+  min-height: 32px;
+  font-size: 12px;
+  padding: 0 11px;
+  border-radius: var(--radius-sm);
 }
 
 .empty-state {
-  min-height: 160px;
+  min-height: 180px;
   display: grid;
   place-items: center;
-  border: 1px dashed var(--line);
-  border-radius: var(--radius);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--surface-3) 50%, transparent);
   color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
   text-align: center;
-  padding: 18px;
+  padding: 24px;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   On This Day (Historical Events) View
+   ========================================================================== */
+
+.history-stack {
+  display: grid;
+  gap: 18px;
+}
+
+.history-header-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.history-date-block {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.history-date-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.history-date-row h2 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.year-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-3) 14%, var(--surface-3));
+  border: 1px solid color-mix(in srgb, var(--accent-3) 34%, transparent);
+  color: var(--accent-3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.history-subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.history-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.history-actions .ghost-button {
+  min-height: 40px;
+  font-size: 13px;
+}
+
+/* Same Birth Year Spotlight */
+.same-year-section {
+  border: 1px solid color-mix(in srgb, var(--accent-3) 30%, var(--line));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-3) 9%, var(--surface)), var(--surface));
+}
+
+.spotlight-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.spotlight-header h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--accent-3);
+}
+
+.spotlight-header span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.spotlight-list {
+  display: grid;
+  gap: 10px;
+}
+
+/* Controls Toolbar: Filter Tabs + Search */
+.history-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.filter-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--surface-3);
+  border: 1px solid var(--line);
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.filter-pill:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface-2) 65%, transparent);
+}
+
+.filter-pill[aria-pressed="true"] {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--soft);
+}
+
+.filter-pill[aria-pressed="true"] .filter-count {
+  color: var(--accent);
+}
+
+.history-search {
+  min-width: min(100%, 240px);
+  flex: 0 1 280px;
+  position: relative;
+}
+
+.history-search svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  color: var(--soft);
+  pointer-events: none;
+}
+
+.history-search input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-3);
+  color: var(--text);
+  padding: 0 14px 0 36px;
+  font-size: 13.5px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.history-search input:focus {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-2) 18%, transparent);
+  outline: none;
+}
+
+.history-list {
+  display: grid;
+  gap: 12px;
+}
+
+.event-card {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--specular);
+  transition: transform 0.18s ease, border-color 0.2s ease;
+}
+
+.event-card:hover {
+  transform: translateX(2px);
+  border-color: var(--line-strong);
+}
+
+.event-card.is-birth-year {
+  border-color: color-mix(in srgb, var(--accent-3) 38%, var(--line));
+}
+
+.event-year {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  padding-right: 16px;
+  border-right: 1px solid var(--line);
+}
+
+.event-year strong {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.event-year small {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--soft);
+  letter-spacing: 0.04em;
+}
+
+.event-body {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.event-tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.event-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.event-badge.is-selected {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+}
+
+.event-badge.is-events {
+  color: var(--accent-2);
+  background: color-mix(in srgb, var(--accent-2) 13%, transparent);
+}
+
+.event-badge.is-births {
+  color: var(--good);
+  background: color-mix(in srgb, var(--good) 13%, transparent);
+}
+
+.event-badge.is-holidays {
+  color: var(--accent-3);
+  background: color-mix(in srgb, var(--accent-3) 14%, transparent);
+}
+
+.event-badge.is-same-year {
+  color: var(--accent-3);
+  background: color-mix(in srgb, var(--accent-3) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-3) 34%, transparent);
+}
+
+.event-text {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.52;
+  overflow-wrap: anywhere;
+}
+
+.event-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  color: var(--accent-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.16s ease;
+}
+
+.event-link:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.event-thumb {
+  width: 68px;
+  height: 68px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: var(--surface-3);
+  flex-shrink: 0;
+}
+
+.history-meta-footer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--soft);
+  font-size: 12px;
+}
+
+/* Loading Skeletons */
+.skeleton-card {
+  height: 92px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: linear-gradient(
+    90deg,
+    var(--surface-3) 25%,
+    var(--surface-2) 50%,
+    var(--surface-3) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.35s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.history-spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   Settings View
+   ========================================================================== */
+
+.settings-panel {
+  max-width: 820px;
+  margin: 0 auto;
 }
 
 .settings-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
 }
 
 .settings-grid .wide {
   grid-column: 1 / -1;
 }
 
+.settings-grid .form-actions {
+  padding-top: 12px;
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+}
+
+.settings-grid .form-actions button {
+  flex: 0 0 auto;
+  min-width: 190px;
+}
+
+/* ==========================================================================
+   Confirmation Modal Dialog (replaces window.confirm for iframe/app reliability)
+   ========================================================================== */
+
+.confirm-dialog {
+  width: min(92vw, 400px);
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 96%, var(--text) 4%), var(--surface));
+  color: var(--text);
+  box-shadow: var(--shadow), inset 0 1px 0 var(--specular);
+}
+
+.confirm-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(8px);
+}
+
+[data-theme="light"] .confirm-dialog::backdrop {
+  background: rgba(20, 22, 26, 0.32);
+}
+
+.confirm-dialog h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.confirm-dialog p {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.confirm-actions .danger-solid {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 0 18px;
+}
+
+.confirm-actions .danger-solid:hover {
+  filter: brightness(1.08);
+}
+
+/* ==========================================================================
+   Floating Status Toast (Shown purely via :not(:empty))
+   ========================================================================== */
+
 .status-message {
-  min-height: 22px;
-  margin: 14px 0 0;
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(14px);
+  z-index: 100;
+  margin: 0;
+  min-height: 0;
+  max-width: min(92vw, 440px);
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
   color: var(--accent-3);
   font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.status-message:not(:empty) {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 .hidden {
   display: none !important;
 }
+
+/* ==========================================================================
+   Motion Preferences
+   ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -687,68 +1607,169 @@ button:active {
   }
 }
 
-@media (max-width: 980px) {
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1020px) {
   .topbar,
-  .dashboard-grid,
   .milestone-layout {
     grid-template-columns: 1fr;
   }
 
-  .quick-panel,
+  .milestone-composer {
+    position: static;
+  }
+
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .time-grid {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+  .time-tile {
+    min-height: 136px;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
+  .event-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .event-year {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+    padding-right: 0;
+    padding-bottom: 10px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .event-thumb {
+    width: 100%;
+    height: 150px;
+  }
+}
+
+@media (max-width: 680px) {
   body {
-    padding: 12px;
+    padding: 12px 12px 56px;
   }
 
   .profile-strip,
   .panel {
-    padding: 14px;
+    padding: 18px;
+    border-radius: 18px;
   }
 
-  .profile-strip,
-  .milestone-topline,
-  .milestone-card {
-    grid-template-columns: 1fr;
+  .quick-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: 18px;
   }
 
-  .profile-strip {
-    display: grid;
+  .quick-item {
+    padding: 15px 16px;
   }
 
-  .quick-panel,
-  .stats-grid,
-  .milestone-summary,
-  .settings-grid {
-    grid-template-columns: 1fr;
+  .quick-value {
+    font-size: 15px;
   }
 
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+  }
+
+  .brand-cluster {
+    gap: 12px;
+  }
+
+  /* Smart 2-row chronograph grid: Y / M / D on row 1, H / M / S / MS on row 2 */
   .time-grid {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 7px;
+    padding: 8px;
   }
 
   .time-tile {
-    min-height: 72px;
-    gap: 6px;
-    padding: 9px 2px;
+    min-height: 98px;
+    padding: 14px 4px;
+    gap: 8px;
+  }
+
+  .time-tile:nth-child(1),
+  .time-tile:nth-child(2),
+  .time-tile:nth-child(3) {
+    grid-column: span 4;
+  }
+
+  .time-tile:nth-child(4),
+  .time-tile:nth-child(5),
+  .time-tile:nth-child(6),
+  .time-tile:nth-child(7) {
+    grid-column: span 3;
+    min-height: 86px;
   }
 
   .time-number {
-    font-size: 18px;
+    font-size: clamp(24px, 7.2vw, 34px);
+  }
+
+  .time-tile:nth-child(4) .time-number,
+  .time-tile:nth-child(5) .time-number,
+  .time-tile:nth-child(6) .time-number,
+  .time-tile:nth-child(7) .time-number {
+    font-size: clamp(18px, 5.2vw, 25px);
   }
 
   .time-label {
-    font-size: 8px;
-    line-height: 1.1;
-    overflow-wrap: anywhere;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .metric {
+    min-height: 96px;
+    padding: 14px 15px;
+  }
+
+  .metric::after {
+    top: 13px;
+    right: 14px;
+  }
+
+  .metric strong {
+    font-size: 19px;
+  }
+
+  .milestone-topline {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .milestone-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .summary-pill {
+    padding: 11px 10px;
+  }
+
+  .summary-pill strong {
+    font-size: 16px;
+  }
+
+  .milestone-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 15px 16px;
   }
 
   .milestone-side {
@@ -759,20 +1780,39 @@ button:active {
   .row-actions {
     justify-content: flex-start;
   }
+
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-grid .form-actions button {
+    width: 100%;
+  }
+
+  .history-controls {
+    align-items: stretch;
+  }
+
+  .history-search {
+    flex: 1 1 100%;
+  }
 }
 
-@media (max-width: 380px) {
-  .time-tile {
-    min-height: 66px;
-    padding-inline: 1px;
+@media (max-width: 560px) {
+  .nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .nav-button {
+    gap: 6px;
+    font-size: 12.5px;
+    padding: 0 10px;
   }
 
-  .time-number {
-    font-size: 16px;
-  }
-
-  .time-label {
-    font-size: 7px;
+  .milestone-summary {
+    grid-template-columns: 1fr;
   }
 }
 </style>
@@ -782,12 +1822,21 @@ button:active {
 <div class="app">
   <header class="topbar">
     <section class="profile-strip" aria-labelledby="appTitle">
-      <div class="brand">
-        <p class="eyebrow">Life Stopwatch</p>
-        <h1 id="appTitle">AGE Clock</h1>
-        <div class="profile-meta">
-          <span>DOB <time id="birthDisplay"></time></span>
-          <span id="ageModeLabel">Exact calendar</span>
+      <div class="brand-cluster">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v5l3.2 2"></path>
+            <path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21"></path>
+          </svg>
+        </div>
+        <div class="brand">
+          <p class="eyebrow">Life Stopwatch</p>
+          <h1 id="appTitle">AGE Clock</h1>
+          <div class="profile-meta">
+            <span>DOB <time id="birthDisplay"></time></span>
+            <span id="ageModeLabel">Exact calendar</span>
+          </div>
         </div>
       </div>
       <button class="icon-button" type="button" id="editProfileButton" title="Edit profile" aria-label="Edit profile">
@@ -799,10 +1848,6 @@ button:active {
       <div class="quick-item">
         <span class="quick-label">Next birthday</span>
         <strong class="quick-value" id="nextBirthdayQuick">--</strong>
-      </div>
-      <div class="quick-item">
-        <span class="quick-label">Life progress</span>
-        <strong class="quick-value" id="lifeProgressQuick">--</strong>
       </div>
       <div class="quick-item">
         <span class="quick-label">Next milestone</span>
@@ -820,6 +1865,10 @@ button:active {
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20"></path><path d="m5 7 7-5 7 5"></path><path d="m5 17 7 5 7-5"></path></svg>
       <span>Milestones</span>
     </button>
+    <button class="nav-button" type="button" data-route="history">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path></svg>
+      <span>On This Day</span>
+    </button>
     <button class="nav-button" type="button" data-route="settings">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.8 1.8 0 0 0 .4 2l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.8 1.8 0 0 0-2-.4 1.8 1.8 0 0 0-1 1.6V21a2 2 0 1 1-4 0v-.1a1.8 1.8 0 0 0-1-1.6 1.8 1.8 0 0 0-2 .4l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.8 1.8 0 0 0 .4-2 1.8 1.8 0 0 0-1.6-1H3a2 2 0 1 1 0-4h.1a1.8 1.8 0 0 0 1.6-1 1.8 1.8 0 0 0-.4-2l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.8 1.8 0 0 0 2 .4 1.8 1.8 0 0 0 1-1.6V3a2 2 0 1 1 4 0v.1a1.8 1.8 0 0 0 1 1.6 1.8 1.8 0 0 0 2-.4l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.8 1.8 0 0 0-.4 2 1.8 1.8 0 0 0 1.6 1H21a2 2 0 1 1 0 4h-.1a1.8 1.8 0 0 0-1.5 1Z"></path></svg>
       <span>Settings</span>
@@ -828,48 +1877,24 @@ button:active {
 
   <main>
     <section class="view is-active" id="clockView" aria-labelledby="clockHeading">
-      <div class="dashboard-grid">
-        <section class="panel">
-          <div class="panel-header">
-            <div>
-              <h2 id="clockHeading">Live Age</h2>
-              <p id="clockSubtitle">Years, months, days, hours, minutes, seconds, and milliseconds.</p>
-            </div>
+      <section class="panel clock-hero-panel">
+        <div class="panel-header">
+          <div>
+            <h2 id="clockHeading">Live Age</h2>
+            <p id="clockSubtitle">Years, months, days, hours, minutes, seconds, and milliseconds.</p>
           </div>
+        </div>
 
-          <div class="time-grid" aria-live="off">
-            <div class="time-tile"><strong class="time-number" id="ageYears">00</strong><span class="time-label">Years</span></div>
-            <div class="time-tile"><strong class="time-number" id="ageMonths">00</strong><span class="time-label">Months</span></div>
-            <div class="time-tile"><strong class="time-number" id="ageDays">00</strong><span class="time-label">Days</span></div>
-            <div class="time-tile"><strong class="time-number" id="ageHours">00</strong><span class="time-label">Hours</span></div>
-            <div class="time-tile"><strong class="time-number" id="ageMinutes">00</strong><span class="time-label">Minutes</span></div>
-            <div class="time-tile"><strong class="time-number" id="ageSeconds">00</strong><span class="time-label">Seconds</span></div>
-            <div class="time-tile"><strong class="time-number" id="ageMillis">000</strong><span class="time-label">Millis</span></div>
-          </div>
-        </section>
-
-        <aside class="panel insight-stack" aria-label="Life progress">
-          <div class="dial-wrap">
-            <div class="dial" id="lifeDial">
-              <div>
-                <strong id="lifePercent">0%</strong>
-                <span>of target</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="progress-list">
-            <div class="progress-row">
-              <span><b>Birthday year</b><b id="birthdayPercentLabel">0%</b></span>
-              <div class="bar"><div class="bar-fill" id="birthdayBar"></div></div>
-            </div>
-            <div class="progress-row">
-              <span><b>Expected lifespan</b><b id="lifePercentLabel">0%</b></span>
-              <div class="bar"><div class="bar-fill" id="lifeBar"></div></div>
-            </div>
-          </div>
-        </aside>
-      </div>
+        <div class="time-grid" aria-live="off">
+          <div class="time-tile"><strong class="time-number" id="ageYears">00</strong><span class="time-label">Years</span></div>
+          <div class="time-tile"><strong class="time-number" id="ageMonths">00</strong><span class="time-label">Months</span></div>
+          <div class="time-tile"><strong class="time-number" id="ageDays">00</strong><span class="time-label">Days</span></div>
+          <div class="time-tile"><strong class="time-number" id="ageHours">00</strong><span class="time-label">Hours</span></div>
+          <div class="time-tile"><strong class="time-number" id="ageMinutes">00</strong><span class="time-label">Minutes</span></div>
+          <div class="time-tile"><strong class="time-number" id="ageSeconds">00</strong><span class="time-label">Seconds</span></div>
+          <div class="time-tile"><strong class="time-number" id="ageMillis">000</strong><span class="time-label">Millis</span></div>
+        </div>
+      </section>
 
       <section class="stats-grid" aria-label="Total life statistics">
         <article class="metric"><span>Total months</span><strong id="totalMonths">--</strong></article>
@@ -885,11 +1910,11 @@ button:active {
 
     <section class="view" id="milestonesView" aria-labelledby="milestonesHeading">
       <div class="milestone-layout">
-        <section class="panel">
+        <section class="panel milestone-composer">
           <div class="panel-header">
             <div>
               <h2 id="milestonesHeading">Milestones</h2>
-              <p>“A different way to celebrate your age.”</p>
+              <p>Custom targets stay through refresh in this tab.</p>
             </div>
           </div>
 
@@ -944,8 +1969,64 @@ button:active {
       </div>
     </section>
 
+    <section class="view" id="historyView" aria-labelledby="historyHeading">
+      <div class="history-stack">
+        <section class="panel history-header-card">
+          <div class="history-date-block">
+            <div class="history-date-row">
+              <h2 id="historyHeading">--</h2>
+              <span class="year-chip" id="historyYearChip">Born ----</span>
+            </div>
+            <p class="history-subtitle">Important historical moments, notable births, and observances that share your birthday.</p>
+          </div>
+          <div class="history-actions">
+            <button class="ghost-button" type="button" id="refreshHistoryButton">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"></path><path d="M21 3v5h-5"></path></svg>
+              <span>Refresh</span>
+            </button>
+            <a class="ghost-button" id="wikiDayLink" href="https://en.wikipedia.org/wiki/Main_Page" target="_blank" rel="noopener noreferrer">
+              <span>Wikipedia</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
+            </a>
+          </div>
+        </section>
+
+        <section class="panel same-year-section hidden" id="sameYearSection" aria-labelledby="sameYearHeading">
+          <div class="spotlight-header">
+            <h3 id="sameYearHeading">Happened the Same Year You Were Born</h3>
+            <span id="sameYearCount">0</span>
+          </div>
+          <div class="spotlight-list" id="sameYearList"></div>
+        </section>
+
+        <section class="panel">
+          <div class="history-controls">
+            <div class="filter-strip" role="group" aria-label="Filter historical events" id="historyFilters">
+              <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">All <span class="filter-count" id="countAll">0</span></button>
+              <button class="filter-pill" type="button" data-filter="selected" aria-pressed="false">Important <span class="filter-count" id="countSelected">0</span></button>
+              <button class="filter-pill" type="button" data-filter="events" aria-pressed="false">Events <span class="filter-count" id="countEvents">0</span></button>
+              <button class="filter-pill" type="button" data-filter="births" aria-pressed="false">Births <span class="filter-count" id="countBirths">0</span></button>
+              <button class="filter-pill" type="button" data-filter="holidays" aria-pressed="false">Holidays <span class="filter-count" id="countHolidays">0</span></button>
+            </div>
+
+            <div class="history-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+              <input id="historySearchInput" type="search" placeholder="Search events, people, years…" aria-label="Search historical events">
+            </div>
+          </div>
+
+          <div class="history-list" id="historyList" aria-live="polite"></div>
+
+          <div class="history-meta-footer">
+            <span id="historySourceLabel">Source: Wikimedia On This Day feed</span>
+            <span id="historyShowingLabel"></span>
+          </div>
+        </section>
+      </div>
+    </section>
+
     <section class="view" id="settingsView" aria-labelledby="settingsHeading">
-      <section class="panel">
+      <section class="panel settings-panel">
         <div class="panel-header">
           <div>
             <h2 id="settingsHeading">Settings</h2>
@@ -975,20 +2056,12 @@ button:active {
             </select>
           </div>
           <div class="field">
-            <label for="lifeExpectancyInput">Life target years</label>
-            <input id="lifeExpectancyInput" type="number" min="1" max="150" step="1" required>
-          </div>
-          <div class="field">
             <label for="heartbeatInput">Heartbeat BPM</label>
             <input id="heartbeatInput" type="number" min="30" max="220" step="1" required>
           </div>
-          <label class="check-field">
+          <label class="check-field wide">
             <span>Exact calendar</span>
             <input id="exactInput" type="checkbox">
-          </label>
-          <label class="check-field">
-            <span>Share profile</span>
-            <input id="shareProfileInput" type="checkbox">
           </label>
           <div class="form-actions wide">
             <button class="primary-button" type="submit">
@@ -1001,6 +2074,15 @@ button:active {
     </section>
   </main>
 
+  <dialog class="confirm-dialog" id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+    <h3 id="confirmTitle">Confirm action</h3>
+    <p id="confirmMessage"></p>
+    <div class="confirm-actions">
+      <button class="ghost-button" type="button" id="confirmCancelButton">Cancel</button>
+      <button class="danger-button danger-solid" type="button" id="confirmOkButton">Delete</button>
+    </div>
+  </dialog>
+
   <p class="status-message" id="statusMessage" role="status" aria-live="polite"></p>
 </div>
 
@@ -1008,17 +2090,14 @@ button:active {
 'use strict';
 
 const CONFIG = {
-  DEFAULT_BIRTH: '2000-01-01T00:00:00',
-  DEFAULT_NAME: 'Your Name',
+  DEFAULT_BIRTH: '2000-11-13T07:09:00',
+  DEFAULT_NAME: 'SARATH P S - AGE Clock',
   PROFILE_KEY: 'ageClockProfile',
   LEGACY_BIRTH_KEY: 'birth',
   LEGACY_NAME_KEY: 'name',
   MILESTONES_KEY: 'lifeMilestones',
-  SHARE_PROFILE_KEY: 'shareProfileUpdates',
-  DATA_ENDPOINT: '',
   AVG_DAYS_PER_YEAR: 365.2422,
   AVG_DAYS_PER_MONTH: 30.44,
-  DEFAULT_LIFE_EXPECTANCY: 80,
   DEFAULT_HEARTBEAT_BPM: 72
 };
 
@@ -1039,6 +2118,13 @@ const UNITS = {
   years: 'Years'
 };
 
+const HISTORY_CATEGORY_LABELS = {
+  selected: 'Important',
+  events: 'Event',
+  births: 'Birth',
+  holidays: 'Holiday'
+};
+
 const DEFAULT_MILESTONES = [
   { id: 1, label: '1,000th Week', unit: 'weeks', value: 1000 },
   { id: 2, label: '10,000th Day', unit: 'days', value: 10000 },
@@ -1055,21 +2141,27 @@ const dateFormatter = new Intl.DateTimeFormat(undefined, {
   hour: '2-digit',
   minute: '2-digit'
 });
+const monthDayFormatter = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric' });
+const englishMonthFormatter = new Intl.DateTimeFormat('en-US', { month: 'long' });
 const weekdayFormatter = new Intl.DateTimeFormat(undefined, { weekday: 'long' });
 
 const elements = {};
 [
-  'appTitle', 'birthDisplay', 'ageModeLabel', 'nextBirthdayQuick', 'lifeProgressQuick',
+  'appTitle', 'birthDisplay', 'ageModeLabel', 'nextBirthdayQuick',
   'nextMilestoneQuick', 'ageYears', 'ageMonths', 'ageDays', 'ageHours', 'ageMinutes',
-  'ageSeconds', 'ageMillis', 'lifeDial', 'lifePercent', 'birthdayPercentLabel',
-  'lifePercentLabel', 'birthdayBar', 'lifeBar', 'totalMonths', 'totalWeeks',
+  'ageSeconds', 'ageMillis', 'totalMonths', 'totalWeeks',
   'totalDays', 'totalHours', 'totalMinutes', 'totalSeconds', 'heartbeats',
   'birthWeekday', 'milestoneForm', 'milestoneValue', 'milestoneUnit', 'milestoneLabel',
   'saveMilestoneButton', 'cancelMilestoneEdit', 'resetMilestones', 'deleteAllMilestones',
   'upcomingCount', 'completedCount', 'closestMilestone', 'milestoneList', 'profileForm',
   'profileNameInput', 'birthDateInput', 'birthTimeInput', 'themeInput',
-  'lifeExpectancyInput', 'heartbeatInput', 'exactInput', 'shareProfileInput',
-  'editProfileButton', 'statusMessage'
+  'heartbeatInput', 'exactInput', 'editProfileButton', 'statusMessage',
+  'historyHeading', 'historyYearChip', 'refreshHistoryButton', 'wikiDayLink',
+  'sameYearSection', 'sameYearHeading', 'sameYearCount', 'sameYearList',
+  'historyFilters', 'countAll', 'countSelected', 'countEvents', 'countBirths',
+  'countHolidays', 'historySearchInput', 'historyList', 'historySourceLabel',
+  'historyShowingLabel', 'confirmDialog', 'confirmTitle', 'confirmMessage',
+  'confirmCancelButton', 'confirmOkButton'
 ].forEach(id => {
   const element = document.getElementById(id);
   if (!element) throw new Error(`Missing element: ${id}`);
@@ -1080,7 +2172,16 @@ const state = {
   profile: loadProfile(),
   milestones: loadMilestones(),
   editingMilestoneId: null,
-  animationFrameId: null
+  animationFrameId: null,
+  historyCache: new Map(),
+  historyActiveKey: '',
+  historyItems: [],
+  historySource: 'Wikimedia On This Day feed',
+  historyFilter: 'all',
+  historySearch: '',
+  historyLoading: false,
+  historyError: null,
+  historyRequestId: 0
 };
 
 function isValidDate(date) {
@@ -1105,9 +2206,7 @@ function loadProfile() {
     birthIso: new Date(CONFIG.DEFAULT_BIRTH).toISOString(),
     theme: 'dark',
     exactCalendar: true,
-    lifeExpectancy: CONFIG.DEFAULT_LIFE_EXPECTANCY,
-    heartbeatBpm: CONFIG.DEFAULT_HEARTBEAT_BPM,
-    shareProfile: false
+    heartbeatBpm: CONFIG.DEFAULT_HEARTBEAT_BPM
   };
 
   try {
@@ -1119,10 +2218,6 @@ function loadProfile() {
 
     const legacyBirth = localStorage.getItem(CONFIG.LEGACY_BIRTH_KEY);
     if (legacyBirth && isValidDate(new Date(legacyBirth))) profile.birthIso = new Date(legacyBirth).toISOString();
-
-    profile.shareProfile =
-      localStorage.getItem(CONFIG.SHARE_PROFILE_KEY) === 'true' &&
-      Boolean(CONFIG.DATA_ENDPOINT);
   } catch {}
 
   return sanitizeProfile(profile);
@@ -1139,9 +2234,7 @@ function sanitizeProfile(profile) {
     birthIso: safeBirth.toISOString(),
     theme,
     exactCalendar: Boolean(profile.exactCalendar),
-    lifeExpectancy: clamp(Number(profile.lifeExpectancy) || CONFIG.DEFAULT_LIFE_EXPECTANCY, 1, 150),
-    heartbeatBpm: clamp(Number(profile.heartbeatBpm) || CONFIG.DEFAULT_HEARTBEAT_BPM, 30, 220),
-    shareProfile: Boolean(profile.shareProfile) && Boolean(CONFIG.DATA_ENDPOINT)
+    heartbeatBpm: clamp(Number(profile.heartbeatBpm) || CONFIG.DEFAULT_HEARTBEAT_BPM, 30, 220)
   };
 }
 
@@ -1152,7 +2245,6 @@ function saveProfile() {
     localStorage.setItem(CONFIG.PROFILE_KEY, JSON.stringify(state.profile));
     localStorage.setItem(CONFIG.LEGACY_NAME_KEY, state.profile.name);
     localStorage.setItem(CONFIG.LEGACY_BIRTH_KEY, state.profile.birthIso);
-    localStorage.setItem(CONFIG.SHARE_PROFILE_KEY, String(state.profile.shareProfile));
   } catch (error) {
     showStatus(`Could not save profile: ${error.message}`, true);
   }
@@ -1162,15 +2254,14 @@ function loadMilestones() {
   try {
     const stored = safeJsonParse(sessionStorage.getItem(CONFIG.MILESTONES_KEY));
     if (Array.isArray(stored)) {
-      const normalized = stored.map(normalizeMilestone).filter(Boolean);
-      if (normalized.length) return normalized;
+      return stored.map((item, index) => normalizeMilestone(item, index)).filter(Boolean);
     }
   } catch {}
 
   return DEFAULT_MILESTONES.map(milestone => ({ ...milestone }));
 }
 
-function normalizeMilestone(milestone) {
+function normalizeMilestone(milestone, index = 0) {
   if (!milestone || typeof milestone !== 'object') return null;
 
   const value = Number(milestone.value);
@@ -1178,7 +2269,7 @@ function normalizeMilestone(milestone) {
   if (!Number.isFinite(value) || value <= 0 || !UNITS[unit]) return null;
 
   return {
-    id: Number(milestone.id) || Date.now(),
+    id: Number(milestone.id) || (Date.now() + index),
     label: String(milestone.label || makeMilestoneLabel(value, unit)).trim().slice(0, 48),
     unit,
     value: Math.round(value)
@@ -1245,14 +2336,8 @@ function getBirthdayInfo(now, birth) {
   let next = makeBirthdayForYear(birth, now.getFullYear());
   if (next <= now) next = makeBirthdayForYear(birth, now.getFullYear() + 1);
 
-  let previous = makeBirthdayForYear(birth, next.getFullYear() - 1);
-  if (previous > now) previous = makeBirthdayForYear(birth, now.getFullYear() - 1);
-
-  const span = next - previous;
-  const progress = span > 0 ? clamp(((now - previous) / span) * 100, 0, 100) : 0;
   const days = Math.ceil((next - now) / MS.DAY);
-
-  return { next, previous, progress, days };
+  return { next, days };
 }
 
 function formatDate(date) {
@@ -1329,10 +2414,10 @@ function applyProfileToUi() {
   elements.birthDateInput.value = toDateInputValue(birth);
   elements.birthTimeInput.value = toTimeInputValue(birth);
   elements.themeInput.value = state.profile.theme;
-  elements.lifeExpectancyInput.value = String(state.profile.lifeExpectancy);
   elements.heartbeatInput.value = String(state.profile.heartbeatBpm);
   elements.exactInput.checked = state.profile.exactCalendar;
-  elements.shareProfileInput.checked = state.profile.shareProfile;
+
+  updateHistoryHeader();
 }
 
 function getClockStats(now) {
@@ -1379,8 +2464,6 @@ function updateClock() {
   const now = new Date();
   const stats = getClockStats(now);
   const birthday = getBirthdayInfo(now, stats.birth);
-  const lifeTargetMs = state.profile.lifeExpectancy * CONFIG.AVG_DAYS_PER_YEAR * MS.DAY;
-  const lifeProgress = lifeTargetMs > 0 ? clamp((stats.totalMs / lifeTargetMs) * 100, 0, 100) : 0;
 
   setText('ageYears', pad(stats.years));
   setText('ageMonths', pad(stats.months));
@@ -1400,15 +2483,6 @@ function updateClock() {
   setText('birthWeekday', weekdayFormatter.format(stats.birth));
 
   setText('nextBirthdayQuick', `${birthday.days} day${birthday.days === 1 ? '' : 's'}`);
-  setText('lifeProgressQuick', `${lifeProgress.toFixed(2)}%`);
-  setText('lifePercent', `${Math.round(lifeProgress)}%`);
-  setText('birthdayPercentLabel', `${birthday.progress.toFixed(1)}%`);
-  setText('lifePercentLabel', `${lifeProgress.toFixed(1)}%`);
-
-  elements.lifeDial.style.setProperty('--value', `${lifeProgress}%`);
-  elements.birthdayBar.style.width = `${birthday.progress}%`;
-  elements.lifeBar.style.width = `${lifeProgress}%`;
-
   updateNextMilestoneQuick(now);
 }
 
@@ -1539,10 +2613,12 @@ function startMilestoneEdit(id) {
 }
 
 function deleteMilestone(id) {
+  const targetId = Number(id);
   const before = state.milestones.length;
-  state.milestones = state.milestones.filter(item => item.id !== id);
+  state.milestones = state.milestones.filter(item => Number(item.id) !== targetId);
   if (state.milestones.length === before) return;
 
+  if (Number(state.editingMilestoneId) === targetId) resetMilestoneForm();
   saveMilestones();
   renderMilestones();
   showStatus('Milestone deleted.');
@@ -1582,8 +2658,476 @@ function handleMilestoneSubmit(event) {
   clearStatusSoon();
 }
 
+/* ==========================================================================
+   On This Day — Historical Events for the User's Birthday
+   Uses Wikimedia On This Day REST API (no API key required)
+   ========================================================================== */
+
+function safeHttpsUrl(url) {
+  if (typeof url !== 'string') return '';
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' ? parsed.href : '';
+  } catch {
+    return '';
+  }
+}
+
+function getHistoryDayKey(birth) {
+  return `${pad(birth.getMonth() + 1)}-${pad(birth.getDate())}`;
+}
+
+function updateHistoryHeader() {
+  const birth = getBirthDate();
+  const monthName = englishMonthFormatter.format(birth);
+  const day = birth.getDate();
+
+  setText('historyHeading', monthDayFormatter.format(birth));
+  setText('historyYearChip', `Born in ${birth.getFullYear()}`);
+  elements.wikiDayLink.href = `https://en.wikipedia.org/wiki/${encodeURIComponent(monthName)}_${day}`;
+}
+
+function normalizeHistoryFeed(data) {
+  const items = [];
+  const seenText = new Set();
+  const categories = ['selected', 'events', 'holidays', 'births'];
+
+  categories.forEach(category => {
+    const list = Array.isArray(data?.[category]) ? data[category] : [];
+    list.forEach(entry => {
+      const text = String(entry?.text || '').trim();
+      if (!text) return;
+
+      const year = Number.isFinite(Number(entry?.year)) ? Number(entry.year) : null;
+      const dedupeKey = `${category}|${year ?? 'none'}|${text.toLowerCase()}`;
+      if (seenText.has(dedupeKey)) return;
+      seenText.add(dedupeKey);
+
+      const primaryPage = Array.isArray(entry?.pages) ? entry.pages[0] : null;
+      const pageUrl = safeHttpsUrl(primaryPage?.content_urls?.desktop?.page || '');
+      const thumbnail = safeHttpsUrl(primaryPage?.thumbnail?.source || '');
+
+      items.push({ category, year, text, pageUrl, thumbnail });
+    });
+  });
+
+  // Sort items with known years newest-first; keep timeless holidays neatly grouped
+  items.sort((a, b) => {
+    if (a.category === 'selected' && b.category !== 'selected') return -1;
+    if (b.category === 'selected' && a.category !== 'selected') return 1;
+    if (a.year !== null && b.year !== null) return b.year - a.year;
+    if (a.year !== null) return -1;
+    if (b.year !== null) return 1;
+    return 0;
+  });
+
+  return items;
+}
+
+const BUILTIN_HISTORY_SNAPSHOTS = {
+  '11-13': [
+    { category: 'selected', year: 2014, text: 'Rohit Sharma scores 264 runs against Sri Lanka at Eden Gardens in Kolkata, setting the highest individual score in men\'s One Day International cricket.', pageUrl: 'https://en.wikipedia.org/wiki/Rohit_Sharma', thumbnail: '' },
+    { category: 'selected', year: 1985, text: 'Eruption of the Nevado del Ruiz volcano in Colombia triggers mudflows (lahars) that bury the town of Armero, killing roughly 23,000–25,000 people.', pageUrl: 'https://en.wikipedia.org/wiki/Armero_tragedy', thumbnail: '' },
+    { category: 'selected', year: 1982, text: 'The Vietnam Veterans Memorial, designed by Maya Lin, is dedicated in Washington, D.C.', pageUrl: 'https://en.wikipedia.org/wiki/Vietnam_Veterans_Memorial', thumbnail: '' },
+    { category: 'selected', year: 1956, text: 'The U.S. Supreme Court affirms that Alabama\'s bus segregation laws are unconstitutional, ending the Montgomery Bus Boycott.', pageUrl: 'https://en.wikipedia.org/wiki/Browder_v._Gayle', thumbnail: '' },
+    { category: 'selected', year: 1927, text: 'The Holland Tunnel opens to traffic between Manhattan and Jersey City as the first mechanically ventilated underwater vehicle tunnel under the Hudson River.', pageUrl: 'https://en.wikipedia.org/wiki/Holland_Tunnel', thumbnail: '' },
+    { category: 'events', year: 2015, text: 'Coordinated terrorist attacks take place across Paris, including at the Stade de France and the Bataclan theater.', pageUrl: 'https://en.wikipedia.org/wiki/November_2015_Paris_attacks', thumbnail: '' },
+    { category: 'events', year: 2012, text: 'A total solar eclipse occurs over parts of Australia and the South Pacific.', pageUrl: 'https://en.wikipedia.org/wiki/Solar_eclipse_of_November_13,_2012', thumbnail: '' },
+    { category: 'events', year: 2002, text: 'Iraq agrees to the terms of UN Security Council Resolution 1441.', pageUrl: 'https://en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_1441', thumbnail: '' },
+    { category: 'events', year: 2000, text: 'Philippine House Speaker Manny Villar passes the articles of impeachment against President Joseph Estrada.', pageUrl: 'https://en.wikipedia.org/wiki/Impeachment_of_Joseph_Estrada', thumbnail: '' },
+    { category: 'events', year: 1994, text: 'Voters in Sweden approve joining the European Union in a national referendum.', pageUrl: 'https://en.wikipedia.org/wiki/1994_Swedish_European_Union_membership_referendum', thumbnail: '' },
+    { category: 'events', year: 1940, text: 'Walt Disney\'s animated musical film Fantasia premieres at New York\'s Broadway Theatre.', pageUrl: 'https://en.wikipedia.org/wiki/Fantasia_(1940_film)', thumbnail: '' },
+    { category: 'events', year: 1887, text: 'Bloody Sunday clashes break out during protests in Trafalgar Square, London.', pageUrl: 'https://en.wikipedia.org/wiki/Bloody_Sunday_(1887)', thumbnail: '' },
+    { category: 'holidays', year: null, text: 'World Kindness Day — observed annually to promote compassion, generosity, and goodwill worldwide (first celebrated in 1998 following the 1997 Tokyo declaration).', pageUrl: 'https://en.wikipedia.org/wiki/World_Kindness_Day', thumbnail: '' },
+    { category: 'births', year: 2002, text: 'Emma Raducanu, British tennis player.', pageUrl: 'https://en.wikipedia.org/wiki/Emma_Raducanu', thumbnail: '' },
+    { category: 'births', year: 1969, text: 'Gerard Butler, Scottish actor.', pageUrl: 'https://en.wikipedia.org/wiki/Gerard_Butler', thumbnail: '' },
+    { category: 'births', year: 1967, text: 'Juhi Chawla, Indian actress, singer, and producer (Miss India 1984).', pageUrl: 'https://en.wikipedia.org/wiki/Juhi_Chawla', thumbnail: '' },
+    { category: 'births', year: 1967, text: 'Jimmy Kimmel, American comedian, actor, and talk show host.', pageUrl: 'https://en.wikipedia.org/wiki/Jimmy_Kimmel', thumbnail: '' },
+    { category: 'births', year: 1955, text: 'Whoopi Goldberg, American actress and comedian.', pageUrl: 'https://en.wikipedia.org/wiki/Whoopi_Goldberg', thumbnail: '' },
+    { category: 'births', year: 1850, text: 'Robert Louis Stevenson, Scottish novelist, poet, and essayist (Treasure Island).', pageUrl: 'https://en.wikipedia.org/wiki/Robert_Louis_Stevenson', thumbnail: '' },
+    { category: 'births', year: 1780, text: 'Maharaja Ranjit Singh, founder of the Sikh Empire.', pageUrl: 'https://en.wikipedia.org/wiki/Ranjit_Singh', thumbnail: '' },
+    { category: 'births', year: 354, text: 'Augustine of Hippo, Roman bishop, theologian, and philosopher.', pageUrl: 'https://en.wikipedia.org/wiki/Augustine_of_Hippo', thumbnail: '' }
+  ]
+};
+
+async function fetchJsonWithTimeout(url, timeoutMs = 6500) {
+  const controller = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = controller ? window.setTimeout(() => controller.abort(), timeoutMs) : null;
+
+  try {
+    const response = await fetch(url, {
+      method: 'GET',
+      mode: 'cors',
+      credentials: 'omit',
+      headers: { 'Accept': 'application/json' },
+      signal: controller ? controller.signal : undefined
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return await response.json();
+  } finally {
+    if (timer !== null) window.clearTimeout(timer);
+  }
+}
+
+function normalizeMuffinLabsFeed(payload) {
+  const data = payload?.data;
+  if (!data || typeof data !== 'object') return [];
+  const items = [];
+
+  [
+    { key: 'Events', category: 'events' },
+    { key: 'Births', category: 'births' }
+  ].forEach(({ key, category }) => {
+    const list = Array.isArray(data[key]) ? data[key] : [];
+    list.forEach(entry => {
+      const text = String(entry?.text || '').trim();
+      if (!text) return;
+      const yearRaw = String(entry?.year || '').trim();
+      const parsedYear = yearRaw.match(/^(\d{1,4})/);
+      const isBce = /\bBC(?:E)?\b/i.test(yearRaw);
+      const year = parsedYear ? (isBce ? -Number(parsedYear[1]) : Number(parsedYear[1])) : null;
+      const firstLink = Array.isArray(entry?.links) ? entry.links[0] : null;
+      const pageUrl = safeHttpsUrl(firstLink?.link || '');
+      items.push({ category, year, text, pageUrl, thumbnail: '' });
+    });
+  });
+
+  items.sort((a, b) => {
+    if (a.year !== null && b.year !== null) return b.year - a.year;
+    if (a.year !== null) return -1;
+    if (b.year !== null) return 1;
+    return 0;
+  });
+
+  return items;
+}
+
+function normalizeMediaWikiParseFeed(payload) {
+  const html = payload?.parse?.text;
+  if (typeof html !== 'string' || typeof DOMParser !== 'function') return [];
+
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const items = [];
+  let sectionCategory = null;
+
+  const root = doc.querySelector('.mw-parser-output') || doc.body;
+  Array.from(root.children).forEach(node => {
+    const heading = node.matches('h2, .mw-heading2') ? node : null;
+    if (heading) {
+      const title = heading.textContent.replace(/\[edit\]/gi, '').trim().toLowerCase();
+      if (title.startsWith('events')) sectionCategory = 'events';
+      else if (title.startsWith('births')) sectionCategory = 'births';
+      else if (title.startsWith('holidays')) sectionCategory = 'holidays';
+      else sectionCategory = null;
+      return;
+    }
+
+    if (!sectionCategory || node.tagName !== 'UL') return;
+    Array.from(node.querySelectorAll(':scope > li')).forEach(li => {
+      const raw = li.textContent.replace(/\[\d+\]/g, '').replace(/\s+/g, ' ').trim();
+      if (!raw) return;
+
+      let year = null;
+      let text = raw;
+      const yearMatch = raw.match(/^(?:AD\s*)?(\d{1,4})\s*(BC|BCE)?\s*[–—-]\s*(.+)$/i);
+      if (yearMatch) {
+        year = yearMatch[2] ? -Number(yearMatch[1]) : Number(yearMatch[1]);
+        text = yearMatch[3].trim();
+      }
+
+      const anchor = li.querySelector('a[href^="/wiki/"]');
+      const href = anchor ? `https://en.wikipedia.org${anchor.getAttribute('href')}` : '';
+      const pageUrl = safeHttpsUrl(href);
+
+      items.push({ category: sectionCategory, year, text, pageUrl, thumbnail: '' });
+    });
+  });
+
+  items.sort((a, b) => {
+    if (a.year !== null && b.year !== null) return b.year - a.year;
+    if (a.year !== null) return -1;
+    if (b.year !== null) return 1;
+    return 0;
+  });
+
+  return items;
+}
+
+async function fetchHistoryForDate(month, day) {
+  const mm = pad(month);
+  const dd = pad(day);
+  const monthName = englishMonthFormatter.format(new Date(2000, month - 1, day));
+  const sources = [
+    {
+      label: 'Source: Wikimedia On This Day API',
+      url: `https://api.wikimedia.org/feed/v1/wikipedia/en/onthisday/all/${mm}/${dd}`,
+      parse: normalizeHistoryFeed
+    },
+    {
+      label: 'Source: Wikipedia REST API',
+      url: `https://en.wikipedia.org/api/rest_v1/feed/onthisday/all/${mm}/${dd}`,
+      parse: normalizeHistoryFeed
+    },
+    {
+      label: 'Source: Wikipedia Page API (CORS)',
+      url: `https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(`${monthName}_${day}`)}&prop=text&format=json&formatversion=2&origin=*`,
+      parse: normalizeMediaWikiParseFeed
+    },
+    {
+      label: 'Source: MuffinLabs History API',
+      url: `https://history.muffinlabs.com/date/${Number(month)}/${Number(day)}`,
+      parse: normalizeMuffinLabsFeed
+    }
+  ];
+
+  let lastError = null;
+  for (const src of sources) {
+    try {
+      const json = await fetchJsonWithTimeout(src.url, 6500);
+      const items = src.parse(json);
+      if (items.length) return { items, source: src.label };
+    } catch (error) {
+      lastError = error;
+    }
+  }
+
+  throw lastError || new Error('Unable to load historical events.');
+}
+
+async function loadHistory(forceRefresh = false) {
+  const birth = getBirthDate();
+  const key = getHistoryDayKey(birth);
+  updateHistoryHeader();
+
+  if (!forceRefresh && state.historyCache.has(key)) {
+    const cached = state.historyCache.get(key);
+    state.historyActiveKey = key;
+    state.historyItems = cached.items;
+    state.historySource = cached.source;
+    state.historyLoading = false;
+    state.historyError = null;
+    renderHistory();
+    return;
+  }
+
+  const requestId = ++state.historyRequestId;
+  state.historyActiveKey = key;
+  state.historyLoading = true;
+  state.historyError = null;
+  setRefreshSpinning(true);
+  renderHistory();
+
+  try {
+    const result = await fetchHistoryForDate(birth.getMonth() + 1, birth.getDate());
+    if (requestId !== state.historyRequestId) return;
+    state.historyCache.set(key, result);
+    state.historyItems = result.items;
+    state.historySource = result.source;
+    state.historyError = null;
+  } catch (error) {
+    if (requestId !== state.historyRequestId) return;
+    const fallback = BUILTIN_HISTORY_SNAPSHOTS[key];
+    if (fallback && fallback.length) {
+      state.historyItems = fallback.slice();
+      state.historySource = 'Source: Built-in snapshot (live API unavailable — click Refresh to retry)';
+      state.historyError = null;
+    } else {
+      state.historyItems = [];
+      state.historySource = 'Source: Offline / blocked';
+      state.historyError = error?.name === 'AbortError'
+        ? 'Request timed out'
+        : (error?.message || 'Could not reach historical events API.');
+    }
+  } finally {
+    if (requestId === state.historyRequestId) {
+      state.historyLoading = false;
+      setRefreshSpinning(false);
+      renderHistory();
+    }
+  }
+}
+
+function setRefreshSpinning(spinning) {
+  const icon = elements.refreshHistoryButton.querySelector('svg');
+  if (icon) icon.classList.toggle('history-spin', spinning);
+  elements.refreshHistoryButton.disabled = spinning;
+}
+
+function formatYearLabel(year) {
+  if (year === null) return 'Annual';
+  if (year < 0) return `${Math.abs(year)} BCE`;
+  return String(year);
+}
+
+function formatYearsAgo(year, birthYear) {
+  if (year === null) return 'Observance';
+  const currentYear = new Date().getFullYear();
+  if (year === birthYear) return 'Birth year';
+  const diff = currentYear - year;
+  if (diff === 0) return 'This year';
+  if (diff > 0) return `${diff}y ago`;
+  return `${Math.abs(diff)}y ahead`;
+}
+
+function buildEventCard(item, birthYear) {
+  const card = document.createElement('article');
+  const isSameYear = item.year !== null && item.year === birthYear;
+  card.className = `event-card${isSameYear ? ' is-birth-year' : ''}`;
+
+  const yearCol = document.createElement('div');
+  yearCol.className = 'event-year';
+  const yearStrong = document.createElement('strong');
+  yearStrong.textContent = formatYearLabel(item.year);
+  const yearSub = document.createElement('small');
+  yearSub.textContent = formatYearsAgo(item.year, birthYear);
+  yearCol.append(yearStrong, yearSub);
+
+  const body = document.createElement('div');
+  body.className = 'event-body';
+
+  const tags = document.createElement('div');
+  tags.className = 'event-tags';
+  const badge = document.createElement('span');
+  badge.className = `event-badge is-${item.category}`;
+  badge.textContent = HISTORY_CATEGORY_LABELS[item.category] || 'Event';
+  tags.appendChild(badge);
+
+  if (isSameYear) {
+    const sameBadge = document.createElement('span');
+    sameBadge.className = 'event-badge is-same-year';
+    sameBadge.textContent = 'Same Year';
+    tags.appendChild(sameBadge);
+  }
+
+  const text = document.createElement('p');
+  text.className = 'event-text';
+  text.textContent = item.text;
+
+  body.append(tags, text);
+
+  if (item.pageUrl) {
+    const link = document.createElement('a');
+    link.className = 'event-link';
+    link.href = item.pageUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'Read on Wikipedia ↗';
+    body.appendChild(link);
+  }
+
+  card.append(yearCol, body);
+
+  if (item.thumbnail) {
+    const img = document.createElement('img');
+    img.className = 'event-thumb';
+    img.src = item.thumbnail;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.addEventListener('error', () => img.remove());
+    card.appendChild(img);
+  } else {
+    const spacer = document.createElement('div');
+    spacer.setAttribute('aria-hidden', 'true');
+    card.appendChild(spacer);
+  }
+
+  return card;
+}
+
+function renderHistory() {
+  const birthYear = getBirthDate().getFullYear();
+  const items = state.historyItems;
+  setText('historySourceLabel', state.historySource || 'Source: Wikimedia On This Day feed');
+
+  const counts = {
+    all: items.length,
+    selected: items.filter(i => i.category === 'selected').length,
+    events: items.filter(i => i.category === 'events').length,
+    births: items.filter(i => i.category === 'births').length,
+    holidays: items.filter(i => i.category === 'holidays').length
+  };
+
+  setText('countAll', numberFormatter.format(counts.all));
+  setText('countSelected', numberFormatter.format(counts.selected));
+  setText('countEvents', numberFormatter.format(counts.events));
+  setText('countBirths', numberFormatter.format(counts.births));
+  setText('countHolidays', numberFormatter.format(counts.holidays));
+
+  elements.historyFilters.querySelectorAll('[data-filter]').forEach(btn => {
+    btn.setAttribute('aria-pressed', btn.dataset.filter === state.historyFilter ? 'true' : 'false');
+  });
+
+  // Same Birth Year Spotlight
+  const sameYearMatches = items.filter(item => item.year === birthYear);
+  elements.sameYearList.textContent = '';
+  if (!state.historyLoading && !state.historyError && sameYearMatches.length) {
+    elements.sameYearSection.classList.remove('hidden');
+    setText('sameYearHeading', `Also Happened in ${birthYear}`);
+    setText('sameYearCount', `${sameYearMatches.length} event${sameYearMatches.length === 1 ? '' : 's'}`);
+    sameYearMatches.forEach(item => elements.sameYearList.appendChild(buildEventCard(item, birthYear)));
+  } else {
+    elements.sameYearSection.classList.add('hidden');
+  }
+
+  elements.historyList.textContent = '';
+
+  if (state.historyLoading) {
+    setText('historyShowingLabel', 'Loading events…');
+    for (let i = 0; i < 4; i++) {
+      const skeleton = document.createElement('div');
+      skeleton.className = 'skeleton-card';
+      elements.historyList.appendChild(skeleton);
+    }
+    return;
+  }
+
+  if (state.historyError) {
+    setText('historyShowingLabel', 'Offline or unavailable');
+    const errorBox = document.createElement('div');
+    errorBox.className = 'empty-state';
+    const msg = document.createElement('p');
+    msg.style.margin = '0';
+    msg.textContent = `Could not load historical events for this day (${state.historyError}). Check your internet connection or try again.`;
+    const retry = document.createElement('button');
+    retry.className = 'primary-button';
+    retry.type = 'button';
+    retry.textContent = 'Retry';
+    retry.addEventListener('click', () => loadHistory(true));
+    errorBox.append(msg, retry);
+    elements.historyList.appendChild(errorBox);
+    return;
+  }
+
+  const query = state.historySearch.trim().toLowerCase();
+  const filtered = items.filter(item => {
+    if (state.historyFilter !== 'all' && item.category !== state.historyFilter) return false;
+    if (!query) return true;
+    const yearStr = item.year !== null ? String(item.year) : '';
+    return item.text.toLowerCase().includes(query) || yearStr.includes(query);
+  });
+
+  setText('historyShowingLabel', `Showing ${numberFormatter.format(filtered.length)} of ${numberFormatter.format(items.length)}`);
+
+  if (!filtered.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    empty.textContent = query
+      ? 'No events match your search filter.'
+      : 'No historical events found for this category.';
+    elements.historyList.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(item => elements.historyList.appendChild(buildEventCard(item, birthYear)));
+}
+
+/* ==========================================================================
+   Routing & Profile Submission
+   ========================================================================== */
+
 function setRoute(route) {
-  const safeRoute = ['clock', 'milestones', 'settings'].includes(route) ? route : 'clock';
+  const safeRoute = ['clock', 'milestones', 'history', 'settings'].includes(route) ? route : 'clock';
 
   document.querySelectorAll('.view').forEach(view => view.classList.remove('is-active'));
   document.getElementById(`${safeRoute}View`).classList.add('is-active');
@@ -1592,42 +3136,24 @@ function setRoute(route) {
     button.setAttribute('aria-current', button.dataset.route === safeRoute ? 'page' : 'false');
   });
 
-  if (window.location.hash !== `#${safeRoute}`) {
-    history.replaceState(null, '', `#${safeRoute}`);
-  }
+  try {
+    if (window.location.hash !== `#${safeRoute}`) {
+      history.replaceState(null, '', `#${safeRoute}`);
+    }
+  } catch {}
 
   if (safeRoute === 'milestones') renderMilestones();
+  if (safeRoute === 'history') {
+    updateHistoryHeader();
+    loadHistory(false);
+  }
 }
 
 function routeFromHash() {
-  return window.location.hash.replace('#', '') || 'clock';
-}
-
-async function sendProfileData(reason) {
-  if (!state.profile.shareProfile || !CONFIG.DATA_ENDPOINT) return;
-
-  const payload = {
-    type: 'profile_update',
-    reason,
-    name: state.profile.name,
-    birthDate: state.profile.birthIso,
-    submittedAt: new Date().toISOString(),
-    source: window.location.href
-  };
-
   try {
-    const response = await fetch(CONFIG.DATA_ENDPOINT, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify(payload)
-    });
-
-    if (!response.ok) throw new Error(`Status ${response.status}`);
-  } catch (error) {
-    showStatus(`Profile sharing failed: ${error.message}`, true);
+    return window.location.hash.replace('#', '') || 'clock';
+  } catch {
+    return 'clock';
   }
 }
 
@@ -1646,27 +3172,26 @@ function handleProfileSubmit(event) {
     return;
   }
 
-  const shareRequested = elements.shareProfileInput.checked;
-  if (shareRequested && !CONFIG.DATA_ENDPOINT) {
-    elements.shareProfileInput.checked = false;
-    showStatus('Sharing needs a data endpoint before it can be enabled.', true);
-  }
+  const previousDayKey = getHistoryDayKey(getBirthDate());
 
   state.profile = sanitizeProfile({
     name,
     birthIso: birth.toISOString(),
     theme: elements.themeInput.value,
     exactCalendar: elements.exactInput.checked,
-    lifeExpectancy: Number(elements.lifeExpectancyInput.value),
-    heartbeatBpm: Number(elements.heartbeatInput.value),
-    shareProfile: elements.shareProfileInput.checked && Boolean(CONFIG.DATA_ENDPOINT)
+    heartbeatBpm: Number(elements.heartbeatInput.value)
   });
 
   saveProfile();
   applyProfileToUi();
   renderMilestones();
   updateClock();
-  sendProfileData('profile_saved');
+
+  const nextDayKey = getHistoryDayKey(getBirthDate());
+  if (previousDayKey !== nextDayKey || routeFromHash() === 'history') {
+    loadHistory(false);
+  }
+
   showStatus('Profile saved.');
   clearStatusSoon();
 }
@@ -1689,14 +3214,60 @@ elements.resetMilestones.addEventListener('click', () => {
   clearStatusSoon();
 });
 
+let pendingConfirmAction = null;
+
+function closeConfirmDialog() {
+  pendingConfirmAction = null;
+  if (elements.confirmDialog.open) elements.confirmDialog.close();
+}
+
+function askConfirm(title, message, onConfirm, confirmLabel = 'Delete') {
+  if (typeof elements.confirmDialog.showModal !== 'function') {
+    onConfirm();
+    return;
+  }
+
+  pendingConfirmAction = onConfirm;
+  setText('confirmTitle', title);
+  setText('confirmMessage', message);
+  setText('confirmOkButton', confirmLabel);
+  elements.confirmDialog.showModal();
+  elements.confirmOkButton.focus();
+}
+
+elements.confirmCancelButton.addEventListener('click', closeConfirmDialog);
+elements.confirmOkButton.addEventListener('click', () => {
+  const action = pendingConfirmAction;
+  closeConfirmDialog();
+  if (typeof action === 'function') action();
+});
+elements.confirmDialog.addEventListener('cancel', () => {
+  pendingConfirmAction = null;
+});
+elements.confirmDialog.addEventListener('click', event => {
+  if (event.target === elements.confirmDialog) closeConfirmDialog();
+});
+
 elements.deleteAllMilestones.addEventListener('click', () => {
-  if (!window.confirm('Delete all milestones in this tab?')) return;
-  state.milestones = [];
-  saveMilestones();
-  resetMilestoneForm();
-  renderMilestones();
-  showStatus('All milestones deleted.');
-  clearStatusSoon();
+  if (!state.milestones.length) {
+    showStatus('No milestones to delete.');
+    clearStatusSoon();
+    return;
+  }
+
+  askConfirm(
+    'Delete all milestones?',
+    'This will remove all milestones in this tab. You can restore defaults anytime.',
+    () => {
+      state.milestones = [];
+      saveMilestones();
+      resetMilestoneForm();
+      renderMilestones();
+      showStatus('All milestones deleted.');
+      clearStatusSoon();
+    },
+    'Delete all'
+  );
 });
 
 elements.milestoneList.addEventListener('click', event => {
@@ -1705,7 +3276,30 @@ elements.milestoneList.addEventListener('click', event => {
 
   const id = Number(button.dataset.id);
   if (button.dataset.action === 'edit') startMilestoneEdit(id);
-  if (button.dataset.action === 'delete' && window.confirm('Delete this milestone?')) deleteMilestone(id);
+  if (button.dataset.action === 'delete') {
+    const milestone = state.milestones.find(item => Number(item.id) === id);
+    const label = milestone ? `"${milestone.label}"` : 'this milestone';
+    askConfirm(
+      'Delete milestone?',
+      `Remove ${label} from your timeline?`,
+      () => deleteMilestone(id),
+      'Delete'
+    );
+  }
+});
+
+elements.refreshHistoryButton.addEventListener('click', () => loadHistory(true));
+
+elements.historyFilters.addEventListener('click', event => {
+  const button = event.target.closest('button[data-filter]');
+  if (!button) return;
+  state.historyFilter = button.dataset.filter;
+  renderHistory();
+});
+
+elements.historySearchInput.addEventListener('input', () => {
+  state.historySearch = elements.historySearchInput.value;
+  renderHistory();
 });
 
 window.addEventListener('hashchange', () => setRoute(routeFromHash()));

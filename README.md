@@ -31,7 +31,6 @@ A live, single-file life stopwatch that turns your date and time of birth into a
   2. Wikipedia REST API (`en.wikipedia.org/api/rest_v1`)
   3. Wikipedia Page Parse API with CORS (`en.wikipedia.org/w/api.php`)
   4. MuffinLabs History API (`history.muffinlabs.com`)
-  5. Built-in offline fallback snapshot for the default date (November 13)
 - Highlights events that **also happened in your birth year**.
 - Category filter pills (`All`, `Important`, `Events`, `Births`, `Holidays`), live search by keyword or year, manual refresh, lazy-loaded thumbnails, and direct Wikipedia links.
 
@@ -66,8 +65,8 @@ To change the initial profile or preset milestones in [`index.html`](index.html)
 
 ```js
 const CONFIG = {
-  DEFAULT_BIRTH: '2000-11-13T07:09:00',
-  DEFAULT_NAME: 'SARATH P S - AGE Clock',
+  DEFAULT_BIRTH: '2001-01-01T00:00:00',
+  DEFAULT_NAME: 'Your Name',
   PROFILE_KEY: 'ageClockProfile',
   LEGACY_BIRTH_KEY: 'birth',
   LEGACY_NAME_KEY: 'name',

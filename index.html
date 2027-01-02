@@ -2090,8 +2090,8 @@ button:active {
 'use strict';
 
 const CONFIG = {
-  DEFAULT_BIRTH: '2000-11-13T07:09:00',
-  DEFAULT_NAME: 'SARATH P S - AGE Clock',
+  DEFAULT_BIRTH: '2001-01-01T00:00:00',
+  DEFAULT_NAME: 'Your Name',
   PROFILE_KEY: 'ageClockProfile',
   LEGACY_BIRTH_KEY: 'birth',
   LEGACY_NAME_KEY: 'name',
@@ -2211,13 +2211,15 @@ function loadProfile() {
 
   try {
     const stored = safeJsonParse(localStorage.getItem(CONFIG.PROFILE_KEY));
-    if (stored && typeof stored === 'object') Object.assign(profile, stored);
+    if (stored && typeof stored === 'object') {
+      Object.assign(profile, stored);
+    } else {
+      const legacyName = localStorage.getItem(CONFIG.LEGACY_NAME_KEY);
+      if (legacyName) profile.name = legacyName;
 
-    const legacyName = localStorage.getItem(CONFIG.LEGACY_NAME_KEY);
-    if (legacyName) profile.name = legacyName;
-
-    const legacyBirth = localStorage.getItem(CONFIG.LEGACY_BIRTH_KEY);
-    if (legacyBirth && isValidDate(new Date(legacyBirth))) profile.birthIso = new Date(legacyBirth).toISOString();
+      const legacyBirth = localStorage.getItem(CONFIG.LEGACY_BIRTH_KEY);
+      if (legacyBirth && isValidDate(new Date(legacyBirth))) profile.birthIso = new Date(legacyBirth).toISOString();
+    }
   } catch {}
 
   return sanitizeProfile(profile);
@@ -2225,8 +2227,8 @@ function loadProfile() {
 
 function sanitizeProfile(profile) {
   const birth = new Date(profile.birthIso);
-  const safeBirth = isValidDate(birth) ? birth : new Date(CONFIG.DEFAULT_BIRTH);
-  const name = String(profile.name || CONFIG.DEFAULT_NAME).trim() || CONFIG.DEFAULT_NAME;
+  const safeBirth = isValidDate(birth) && birth <= new Date() ? birth : new Date(CONFIG.DEFAULT_BIRTH);
+  const name = String(profile.name || CONFIG.DEFAULT_NAME).trim().slice(0, 60) || CONFIG.DEFAULT_NAME;
   const theme = ['dark', 'neon', 'light'].includes(profile.theme) ? profile.theme : 'dark';
 
   return {
@@ -2724,31 +2726,7 @@ function normalizeHistoryFeed(data) {
   return items;
 }
 
-const BUILTIN_HISTORY_SNAPSHOTS = {
-  '11-13': [
-    { category: 'selected', year: 2014, text: 'Rohit Sharma scores 264 runs against Sri Lanka at Eden Gardens in Kolkata, setting the highest individual score in men\'s One Day International cricket.', pageUrl: 'https://en.wikipedia.org/wiki/Rohit_Sharma', thumbnail: '' },
-    { category: 'selected', year: 1985, text: 'Eruption of the Nevado del Ruiz volcano in Colombia triggers mudflows (lahars) that bury the town of Armero, killing roughly 23,000–25,000 people.', pageUrl: 'https://en.wikipedia.org/wiki/Armero_tragedy', thumbnail: '' },
-    { category: 'selected', year: 1982, text: 'The Vietnam Veterans Memorial, designed by Maya Lin, is dedicated in Washington, D.C.', pageUrl: 'https://en.wikipedia.org/wiki/Vietnam_Veterans_Memorial', thumbnail: '' },
-    { category: 'selected', year: 1956, text: 'The U.S. Supreme Court affirms that Alabama\'s bus segregation laws are unconstitutional, ending the Montgomery Bus Boycott.', pageUrl: 'https://en.wikipedia.org/wiki/Browder_v._Gayle', thumbnail: '' },
-    { category: 'selected', year: 1927, text: 'The Holland Tunnel opens to traffic between Manhattan and Jersey City as the first mechanically ventilated underwater vehicle tunnel under the Hudson River.', pageUrl: 'https://en.wikipedia.org/wiki/Holland_Tunnel', thumbnail: '' },
-    { category: 'events', year: 2015, text: 'Coordinated terrorist attacks take place across Paris, including at the Stade de France and the Bataclan theater.', pageUrl: 'https://en.wikipedia.org/wiki/November_2015_Paris_attacks', thumbnail: '' },
-    { category: 'events', year: 2012, text: 'A total solar eclipse occurs over parts of Australia and the South Pacific.', pageUrl: 'https://en.wikipedia.org/wiki/Solar_eclipse_of_November_13,_2012', thumbnail: '' },
-    { category: 'events', year: 2002, text: 'Iraq agrees to the terms of UN Security Council Resolution 1441.', pageUrl: 'https://en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_1441', thumbnail: '' },
-    { category: 'events', year: 2000, text: 'Philippine House Speaker Manny Villar passes the articles of impeachment against President Joseph Estrada.', pageUrl: 'https://en.wikipedia.org/wiki/Impeachment_of_Joseph_Estrada', thumbnail: '' },
-    { category: 'events', year: 1994, text: 'Voters in Sweden approve joining the European Union in a national referendum.', pageUrl: 'https://en.wikipedia.org/wiki/1994_Swedish_European_Union_membership_referendum', thumbnail: '' },
-    { category: 'events', year: 1940, text: 'Walt Disney\'s animated musical film Fantasia premieres at New York\'s Broadway Theatre.', pageUrl: 'https://en.wikipedia.org/wiki/Fantasia_(1940_film)', thumbnail: '' },
-    { category: 'events', year: 1887, text: 'Bloody Sunday clashes break out during protests in Trafalgar Square, London.', pageUrl: 'https://en.wikipedia.org/wiki/Bloody_Sunday_(1887)', thumbnail: '' },
-    { category: 'holidays', year: null, text: 'World Kindness Day — observed annually to promote compassion, generosity, and goodwill worldwide (first celebrated in 1998 following the 1997 Tokyo declaration).', pageUrl: 'https://en.wikipedia.org/wiki/World_Kindness_Day', thumbnail: '' },
-    { category: 'births', year: 2002, text: 'Emma Raducanu, British tennis player.', pageUrl: 'https://en.wikipedia.org/wiki/Emma_Raducanu', thumbnail: '' },
-    { category: 'births', year: 1969, text: 'Gerard Butler, Scottish actor.', pageUrl: 'https://en.wikipedia.org/wiki/Gerard_Butler', thumbnail: '' },
-    { category: 'births', year: 1967, text: 'Juhi Chawla, Indian actress, singer, and producer (Miss India 1984).', pageUrl: 'https://en.wikipedia.org/wiki/Juhi_Chawla', thumbnail: '' },
-    { category: 'births', year: 1967, text: 'Jimmy Kimmel, American comedian, actor, and talk show host.', pageUrl: 'https://en.wikipedia.org/wiki/Jimmy_Kimmel', thumbnail: '' },
-    { category: 'births', year: 1955, text: 'Whoopi Goldberg, American actress and comedian.', pageUrl: 'https://en.wikipedia.org/wiki/Whoopi_Goldberg', thumbnail: '' },
-    { category: 'births', year: 1850, text: 'Robert Louis Stevenson, Scottish novelist, poet, and essayist (Treasure Island).', pageUrl: 'https://en.wikipedia.org/wiki/Robert_Louis_Stevenson', thumbnail: '' },
-    { category: 'births', year: 1780, text: 'Maharaja Ranjit Singh, founder of the Sikh Empire.', pageUrl: 'https://en.wikipedia.org/wiki/Ranjit_Singh', thumbnail: '' },
-    { category: 'births', year: 354, text: 'Augustine of Hippo, Roman bishop, theologian, and philosopher.', pageUrl: 'https://en.wikipedia.org/wiki/Augustine_of_Hippo', thumbnail: '' }
-  ]
-};
+const BUILTIN_HISTORY_SNAPSHOTS = {};
 
 async function fetchJsonWithTimeout(url, timeoutMs = 6500) {
   const controller = typeof AbortController === 'function' ? new AbortController() : null;
